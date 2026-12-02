@@ -53,7 +53,8 @@ Files Claude can attach to emails must be placed in `~/Downloads/gmail-mcp-uploa
 ### Step 2 — Install prerequisites
 
 - Python 3.10 or newer
-- [uv](https://docs.astral.sh/uv/) package manager (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
+- [uv](https://docs.astral.sh/uv/) package manager (`curl -LsSf https://astral.sh/uv/install.sh | sh`; on Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`)
+- Node.js, only if you build the Claude Desktop extension (Step 3, Option A)
 
 Clone this repo:
 
@@ -64,6 +65,27 @@ uv sync
 ```
 
 ### Step 3 — Configure Claude
+
+#### Option A — Claude Desktop extension (`.mcpb`, recommended for Desktop)
+
+The repo includes a [MCP Bundle](https://github.com/modelcontextprotocol/mcpb) manifest (`manifest.json`). With it you install the server as a one-click Claude Desktop extension, with no JSON to edit by hand.
+
+1. Build the bundle from the repo root. This needs Node.js for `npx`:
+   ```bash
+   npx @anthropic-ai/mcpb pack . dist/gmail-mcp.mcpb
+   ```
+2. Double-click `dist/gmail-mcp.mcpb`, or drag it into **Claude Desktop > Settings > Extensions**.
+3. Claude Desktop prompts for **Google Client ID** and **Google Client Secret**. The secret field is marked sensitive, so Desktop stores it in the OS secure store. The bundle never contains credentials.
+4. Continue with Step 4.
+
+Notes:
+- `uv` must be installed (Step 2). The extension runs `uv run --directory <extension>/server python server.py`, and the first launch takes a moment while `uv` creates the environment.
+- If the extension fails to start on Windows because `uv` is not found, Claude Desktop may not see `~/.local/bin` on its PATH. Set `"command"` in `manifest.json` to the full path, for example `C:\\Users\\<you>\\.local\\bin\\uv.exe`, and rebuild.
+- `.mcpbignore` keeps local files out of the bundle: `.mcp.json`, `.claude/`, `.venv`, the installer and the build output.
+- The bundle is unsigned, so Desktop shows a warning during install.
+- After changing the code, bump `version` in `manifest.json`, rebuild and reinstall.
+
+#### Option B — Manual config (Claude Code CLI, or Desktop without the extension)
 
 Copy the example config:
 

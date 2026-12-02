@@ -21,3 +21,7 @@ client_secret*.json
 # Runtime data
 ~/.gmail-mcp/
 ~/.gmail-mcp-*/
+
+# MCPB build output
+dist/
+*.mcpb

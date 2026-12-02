@@ -1,0 +1,20 @@
+# Never ship local credentials
+.mcp.json
+.env
+*.env
+*credentials*.json
+client_secret*.json
+
+# Not needed inside the bundle
+.git/
+.gitignore
+.claude-plugin/
+.mcp.json.example
+install.sh
+skills/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+*.mcpb
+.claude/
+dist/
