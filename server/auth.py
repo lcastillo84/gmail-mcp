@@ -1,4 +1,5 @@
 """OAuth2 auth for Gmail API. Credentials in env vars, tokens in keychain."""
+
 import json
 import os
 from functools import lru_cache
@@ -12,9 +13,9 @@ import storage
 
 SCOPES = [
     "https://www.googleapis.com/auth/gmail.readonly",
-    "https://www.googleapis.com/auth/gmail.send",
-    "https://www.googleapis.com/auth/gmail.modify",
-    "https://www.googleapis.com/auth/gmail.labels",
+    # "https://www.googleapis.com/auth/gmail.send",
+    # "https://www.googleapis.com/auth/gmail.modify",
+    # "https://www.googleapis.com/auth/gmail.labels",
     "https://www.googleapis.com/auth/userinfo.email",
     "openid",
 ]
@@ -59,6 +60,7 @@ def get_oauth_config() -> dict:
 def _fetch_authenticated_email(creds: Credentials) -> str:
     """Ask Google which account just signed in, using the userinfo endpoint."""
     from googleapiclient.discovery import build
+
     oauth2 = build("oauth2", "v2", credentials=creds)
     info = oauth2.userinfo().get().execute()
     return (info.get("email") or "").lower()
